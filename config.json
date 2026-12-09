@@ -1,0 +1,8 @@
+{
+  "reviveCoinCost": 120,
+  "lifeRefillCoinCost": 180,
+  "interstitialStartLevel": 10,
+  "onboardingFreeMaxLevel": 5,
+  "piggyBankPerWin": 30,
+  "piggyBankSmashMinimum": 300
+}
