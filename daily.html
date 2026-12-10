@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6844709021">
+  <meta property="og:title" content="Munchpillar Daily Harvest">
+  <meta property="og:image" content="https://munchpillar.skymesh.app/media/og_banner.jpg">
+  <title>Munchpillar Daily Harvest</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #e8edce; color: #23482b; font: 1rem system-ui, sans-serif; }
+    main { width: min(100%, 400px); padding: 32px 24px; text-align: center; border-radius: 28px; background: #fff6dd; box-shadow: 0 10px 30px #233e2720; }
+    img { border-radius: 22px; }
+    h1 { margin: 16px 0 24px; line-height: 1.1; }
+    a { display: block; padding: 13px; margin-top: 10px; border-radius: 16px; color: #23482b; font-weight: 700; }
+    #play { color: #fff; background: #25663c; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #82461b; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="" width="86" height="86">
+    <h1 id="challenge">Daily Harvest</h1>
+    <a id="play" hidden>Open in Munchpillar</a>
+    <a href="https://apps.apple.com/app/id6844709021">Get Munchpillar</a>
+  </main>
+  <script>
+    const puzzle = new URLSearchParams(location.search).get("puzzle");
+    if (/^v1-\d{4}-\d{2}-\d{2}$/.test(puzzle ?? "")) {
+      const day = puzzle.slice(3);
+      const timestamp = Date.parse(day);
+      const epoch = Date.parse("2026-12-08");
+      if (Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === day && timestamp >= epoch && timestamp <= Date.now()) {
+        const play = document.getElementById("play");
+        play.href = "munchpillar://daily/" + puzzle;
+        play.hidden = false;
+        document.getElementById("challenge").textContent = "Daily Harvest #" + (Math.floor((timestamp - epoch) / 86400000) + 1);
+      }
+    }
+  </script>
+</body>
+</html>
