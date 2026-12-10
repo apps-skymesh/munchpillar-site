@@ -11,6 +11,15 @@
     a { color: #1d6fd8; }
     .meta { color: #6e5a3e; font-size: 0.92rem; }
   </style>
+  <!-- Website visit counts (GA4, cookieless: no cookies or local storage, no ad signals). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FDH1ZYNTE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-0FDH1ZYNTE', {client_storage: 'none', allow_google_signals: false, allow_ad_personalization_signals: false});
+  </script>
 </head>
 <body>
   <div class="card">
@@ -24,6 +33,10 @@
 
     <h2>2. Anonymous Gameplay Analytics &amp; Crash Reports</h2>
     <p>To balance levels and fix bugs, Munchpillar sends <strong>anonymous gameplay statistics</strong> (for example, which level you reached, how long a level took, which boosters were used, coin rewards, and in-app purchases made) and <strong>crash and performance reports</strong> to Google Firebase (Analytics and Crashlytics) and GameAnalytics. These are tied only to a random identifier created by the app, not to your identity, and are not used for advertising or tracking. You can turn this off at any time in <strong>Settings &rarr; Share anonymous gameplay stats</strong>. See the privacy policies of <a href="https://firebase.google.com/support/privacy">Firebase</a> and <a href="https://gameanalytics.com/privacy/">GameAnalytics</a>.</p>
+
+    <p><strong>Notifications.</strong> If you allow notifications, Munchpillar may remind you about your daily garden gift or new levels. Remote reminders are delivered through Apple Push Notification service and Firebase Cloud Messaging using a random device token, not your identity. You can turn notifications off at any time in the iPhone's <strong>Settings &rarr; Notifications &rarr; Munchpillar</strong>.</p>
+
+    <p><strong>This website.</strong> munchpillar.skymesh.app counts page visits and which link brought a visitor here with Google Analytics, set up without cookies or local storage and with advertising features off. It does not identify you.</p>
 
     <h2>3. In-App Purchases</h2>
     <p>All optional in-app purchases (Starter Garden Pack, Piggy Bank, and Coin Bundles) are processed securely by Apple through StoreKit and the App Store. Skymesh LLC never receives or stores your payment card or Apple ID credentials.</p>

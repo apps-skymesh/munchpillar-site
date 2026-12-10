@@ -18,13 +18,22 @@
     #play { color: #fff; background: #25663c; text-decoration: none; }
     a:focus-visible { outline: 3px solid #82461b; outline-offset: 4px; }
   </style>
+  <!-- Website visit counts (GA4, cookieless: no cookies or local storage, no ad signals). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FDH1ZYNTE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-0FDH1ZYNTE', {client_storage: 'none', allow_google_signals: false, allow_ad_personalization_signals: false});
+  </script>
 </head>
 <body>
   <main>
     <img src="icon.png" alt="" width="86" height="86">
     <h1 id="challenge">Daily Harvest</h1>
     <a id="play" hidden>Open in Munchpillar</a>
-    <a href="https://apps.apple.com/app/id6844709021">Get Munchpillar</a>
+    <a href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=site_daily&amp;mt=8">Get Munchpillar</a>
   </main>
   <script>
     const puzzle = new URLSearchParams(location.search).get("puzzle");
