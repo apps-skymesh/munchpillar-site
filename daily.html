@@ -18,14 +18,14 @@
     #play { color: #fff; background: #25663c; text-decoration: none; }
     a:focus-visible { outline: 3px solid #82461b; outline-offset: 4px; }
   </style>
-  <!-- Website visit counts (GA4, cookieless: no cookies or local storage, no ad signals). -->
+  <!-- Website visit counts (GA4 cookieless pings: analytics_storage denied, so no _ga cookies; no ad signals). -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FDH1ZYNTE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
     gtag('js', new Date());
-    gtag('config', 'G-0FDH1ZYNTE', {client_storage: 'none', allow_google_signals: false, allow_ad_personalization_signals: false});
+    gtag('config', 'G-0FDH1ZYNTE', {allow_google_signals: false, allow_ad_personalization_signals: false});
   </script>
 </head>
 <body>
