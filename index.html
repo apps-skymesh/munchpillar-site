@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <!--
-  RELEASE SWITCH: data-release="1.3" while 1.3 is the App Store version.
-  When 1.4.0 is live, change it to data-release="1.4": the "Coming in 1.4" tags hide,
-  and every .if-13 / .if-14 pair swaps to the 1.4 wording (100 levels, 10 farms, Butterfly Book).
+  RELEASE SWITCH: data-release="1.3" shows the pre-update page ("Coming in 1.4" tags, 30 levels).
+  Any other value (now "1.5", live since Dec 14 2026) hides those tags and shows the
+  100 levels / 10 farms / Butterfly Book wording (.if-14 blocks).
 -->
-<html lang="en" data-release="1.3">
+<html lang="en" data-release="1.5">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Munchpillar: Fruit Puzzle · Peel the fruit, hatch a butterfly</title>
-  <meta name="description" content="A cozy tap-away fruit puzzle for iPhone and iPad. Free the tangled caterpillars, peel juicy fruit layer by layer, and hatch real butterflies. No ads, plays offline.">
+  <meta name="description" content="A cozy tap-away fruit puzzle for iPhone and iPad. Free the tangled caterpillars, peel juicy fruit layer by layer, and hatch real butterflies. 100 handcrafted levels across 10 painted farms. No ads, plays offline.">
   <meta name="apple-itunes-app" content="app-id=6844709021">
   <meta name="theme-color" content="#0d2416">
   <link rel="canonical" href="https://munchpillar.skymesh.app/">
@@ -30,7 +30,7 @@
   </script>
   <style>
     /* ---------- release switch ---------- */
-    [data-release="1.3"] .if-14, [data-release="1.4"] .if-13, [data-release="1.4"] .soon:not(.pill-new) { display: none !important; }
+    [data-release="1.3"] .if-14, html:not([data-release="1.3"]) .if-13, html:not([data-release="1.3"]) .soon:not(.pill-new) { display: none !important; }
     .soon { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--forest-900); background: var(--gold-2); white-space: nowrap; vertical-align: middle; }
     .soon::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--berry); box-shadow: 0 0 0 3px rgba(200, 54, 63, .2); }
 
@@ -224,7 +224,7 @@
       <div class="wrap">
         <div>
           <a class="announce rv if-13" href="#farms"><span class="soon">Coming soon</span><span><b>Version 1.4:</b> 100 levels and a Butterfly Book &rarr;</span></a>
-          <a class="announce rv if-14" href="#book"><span class="soon pill-new">New</span><span><b>Version 1.4:</b> 10 farms, 100 real butterflies &rarr;</span></a>
+          <a class="announce rv if-14" href="#book"><span class="soon pill-new">New</span><span><b>Version 1.5:</b> 10 farms, 100 real butterflies &rarr;</span></a>
           <h1 class="rv d1">Peel the fruit.<br><em>Hatch a butterfly.</em></h1>
           <p class="lead rv d2">A cozy tap-away puzzle. Free the tangled caterpillars in just the right order, watch them munch juicy fruit one colour and one layer at a time, and turn every cleared dish into a butterfly.</p>
           <div class="hero-ctas rv d3">
@@ -485,7 +485,7 @@
     farms.forEach(function (f, i) {
       var live = i < 3;
       var tag = live ? '<span class="live">Playable now</span>' : '<span class="soon">Coming in 1.4</span>';
-      if (release === "1.4") tag = "";
+      if (release !== "1.3") tag = "";
       out += '<article class="farm"><img src="assets/v2/farm-' + (i + 1) + '.webp" alt="' + f[0] + ': ' + f[1] + '" loading="lazy" width="640" height="853">' + tag +
         '<div class="cap"><span class="no">Farm ' + ["I","II","III","IV","V","VI","VII","VIII","IX","X"][i] + '</span><h3>' + f[0] + '</h3><span class="lv">Levels ' + (i * 10 + 1) + '&ndash;' + (i * 10 + 10) + '</span></div></article>';
     });
