@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Munchpillar Support — Skymesh LLC</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #2b2114; background: #fffbf2; }
-    h1, h2 { color: #1b6f37; }
-    .card { background: #fff; border: 1px solid #eadcc0; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 14px rgba(80, 52, 18, 0.06); }
-    a { color: #1d6fd8; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Munchpillar Support · Skymesh LLC</title>
+  <meta name="description" content="Help with Munchpillar: how to play, purchases, iPad, Daily Harvest and contact details.">
+  <meta name="apple-itunes-app" content="app-id=6844709021">
+  <meta name="theme-color" content="#0d2416">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
   <!-- Website visit counts (GA4 cookieless pings: analytics_storage denied, so no _ga cookies; no ad signals). -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FDH1ZYNTE"></script>
   <script>
@@ -21,20 +22,65 @@
   </script>
 </head>
 <body>
-  <div class="card">
-    <h1>Munchpillar Support</h1>
-    <p>Welcome to Munchpillar by Skymesh LLC! If you need help with levels, purchases, or gameplay feedback, we're happy to help.</p>
-
-    <h2>Frequently Asked Questions</h2>
-    <ul>
-      <li><strong>How does peeling work?</strong> Tap a caterpillar in the Nest whose way out is clear. It crawls onto the Munch Ring, circles the fruit and eats matching pieces from the fruit's outer edge. The ring has 5 spots, so plan which colours go first: caterpillars whose colour is buried inside the fruit wait on the ring until it is uncovered.</li>
-      <li><strong>Do I need Hearts to play?</strong> No. Losing a level never stops you: every retry is free.</li>
-      <li><strong>What if an App Store purchase didn't unlock immediately?</strong> Open the Garden Shop and tap <em>Restore Purchases</em>. Approved or Ask-to-Buy purchases automatically deliver as soon as Apple finishes verification.</li>
-    </ul>
-
-    <h2>Contact Us</h2>
-    <p>Email: <a href="mailto:apps@skymesh.app">apps@skymesh.app</a><br>
-    Publisher: Skymesh LLC &middot; <a href="privacy">Privacy Policy</a> &middot; <a href="terms">Terms of Use</a></p>
-  </div>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/v2/icon.webp" alt="" width="38" height="38">Munchpillar</a>
+      <nav aria-label="Main">
+        <a href="./#play">How it plays</a>
+        <a href="./#farms">Farms</a>
+        <a href="./#book">Butterfly Book</a>
+        <a href="support">Support</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=site_nav&amp;mt=8">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="doc-hero">
+      <div class="wrap">
+        <span class="kicker" style="color:var(--gold-2)">Support</span>
+        <h1>How can we <em>help?</em></h1>
+        <p>Answers to common questions, and a real person when you need one.</p>
+      </div>
+      <img class="bf" src="assets/v2/bf-monarch.webp" alt="">
+    </section>
+    <section class="doc">
+      <div class="wrap">
+        <h2>Frequently asked</h2>
+        <details class="faq"><summary>How do I play?</summary><p>Tap a caterpillar in the Nest whose way out is clear. It crawls onto the Munch Ring, circles the fruit and eats matching pieces from the fruit's outer edge. The ring has limited spots, so plan which colours go first: caterpillars whose colour is buried inside the fruit wait on the ring until it is uncovered.</p></details>
+        <details class="faq"><summary>What happens if the ring fills up?</summary><p>If no caterpillar on the ring can reach a matching bite, the level jams. You can use a booster such as Undo or Extra Spot, or simply retry. Retries are always free, so losing never stops you.</p></details>
+        <details class="faq"><summary>Do I need Hearts or lives to play?</summary><p>No. Losing a level never locks you out: every retry is free.</p></details>
+        <details class="faq"><summary>Does Munchpillar have ads?</summary><p>No. There are no video ads, banners or pop-ups, and the game does not track you across other apps.</p></details>
+        <details class="faq"><summary>Can I play offline?</summary><p>Yes. Every level is built into the game, so you can play on a plane or underground.</p></details>
+        <details class="faq"><summary>How does the Daily Harvest work?</summary><p>Each day there is one new puzzle, the same for everyone. Solve it, then share the link so friends can try the very same board.</p></details>
+        <details class="faq"><summary>Does it work on iPad?</summary><p>Yes. Munchpillar runs natively on iPad in portrait and landscape, with the fruit and the Nest side by side in landscape.</p></details>
+        <details class="faq"><summary>Will my progress move to a new iPhone?</summary><p>If you are signed in to iCloud, a small copy of your progress is saved to your own iCloud account, so it can follow you to a new device signed in to the same Apple ID.</p></details>
+        <details class="faq"><summary>A purchase didn't arrive. What do I do?</summary><p>Open the Garden Shop and tap Restore Purchases. Approved or Ask to Buy purchases are delivered automatically as soon as Apple finishes verifying them. If something still looks wrong, email us and we'll sort it out.</p></details>
+        <div class="contact-card">
+          <div><h3>Still stuck on a tangle?</h3><p>We read every message, usually within a day or two.</p></div>
+          <a class="mail" href="mailto:apps@skymesh.app">apps@skymesh.app</a>
+        </div>
+        <p style="margin-top:26px;color:var(--ink-soft);font-size:.92rem">Publisher: Skymesh LLC &middot; <a href="privacy">Privacy Policy</a> &middot; <a href="terms">Terms of Use</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <a class="brand" href="./"><img src="assets/v2/icon.webp" alt="" width="38" height="38">Munchpillar</a>
+          <p class="tag">A cozy fruit puzzle about patience, colour and butterflies. Made by Skymesh.</p>
+        </div>
+        <div class="cols">
+          <div><h4>Game</h4><ul><li><a href="./#play">How it plays</a></li><li><a href="./#farms">Farms</a></li><li><a href="./#book">Butterfly Book</a></li><li><a href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=site_footer&amp;mt=8">App Store</a></li></ul></div>
+          <div><h4>Help</h4><ul><li><a href="support">Support</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li><li><a href="mailto:apps@skymesh.app">apps@skymesh.app</a></li></ul></div>
+          <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/munchpillar/">Instagram</a></li></ul></div>
+        </div>
+      </div>
+      <div class="legal"><span>&copy; 2026 Skymesh LLC. All rights reserved.</span><span>App Store is a service mark of Apple Inc.</span></div>
+    </div>
+  </footer>
+  <script>
+    (function () { var n = document.getElementById("nav"); var f = function () { n.classList.toggle("scrolled", scrollY > 40); }; addEventListener("scroll", f, { passive: true }); f(); })();
+  </script>
 </body>
 </html>

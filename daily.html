@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2416">
   <meta name="apple-itunes-app" content="app-id=6844709021">
   <meta property="og:title" content="Munchpillar Daily Harvest">
-  <meta property="og:image" content="https://munchpillar.skymesh.app/media/og_banner.jpg">
+  <meta property="og:image" content="https://munchpillar.skymesh.app/media/og_v2.jpg">
   <title>Munchpillar Daily Harvest</title>
+  <link rel="stylesheet" href="assets/site.css">
   <style>
-    * { box-sizing: border-box; }
-    [hidden] { display: none; }
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #e8edce; color: #23482b; font: 1rem system-ui, sans-serif; }
-    main { width: min(100%, 400px); padding: 32px 24px; text-align: center; border-radius: 28px; background: #fff6dd; box-shadow: 0 10px 30px #233e2720; }
-    img { border-radius: 22px; }
-    h1 { margin: 16px 0 24px; line-height: 1.1; }
-    a { display: block; padding: 13px; margin-top: 10px; border-radius: 16px; color: #23482b; font-weight: 700; }
-    #play { color: #fff; background: #25663c; text-decoration: none; }
-    a:focus-visible { outline: 3px solid #82461b; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    body { min-height: 100svh; display: grid; place-items: center; padding: 24px; color: var(--paper); background: radial-gradient(700px 500px at 50% 0%, rgba(233, 207, 142, .2), transparent 70%), linear-gradient(170deg, var(--forest-900), var(--forest-950)); }
+    main { width: min(100%, 420px); padding: 44px 30px 34px; text-align: center; border-radius: 32px; background: rgba(248, 242, 228, .05); border: 1px solid rgba(233, 207, 142, .22); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+    img { margin: 0 auto; border-radius: 24px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.7); }
+    .kicker { color: var(--gold-2); margin-top: 28px; }
+    h1 { margin: 14px 0 28px; font-size: 2.4rem; }
+    a { display: block; padding: 15px; margin-top: 12px; border-radius: 999px; color: var(--paper); font-weight: 600; text-decoration: none; border: 1px solid rgba(248,242,228,.3); }
+    #play { color: var(--forest-900); background: var(--gold-2); border-color: transparent; }
   </style>
   <!-- Website visit counts (GA4 cookieless pings: analytics_storage denied, so no _ga cookies; no ad signals). -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FDH1ZYNTE"></script>
@@ -30,14 +31,15 @@
 </head>
 <body>
   <main>
-    <img src="icon.png" alt="" width="86" height="86">
+    <img src="assets/v2/icon.webp" alt="" width="96" height="96">
+    <span class="kicker">Munchpillar</span>
     <h1 id="challenge">Daily Harvest</h1>
     <a id="play" hidden>Open in Munchpillar</a>
     <a href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=site_daily&amp;mt=8">Get Munchpillar</a>
   </main>
   <script>
     const puzzle = new URLSearchParams(location.search).get("puzzle");
-    if (/^v1-\d{4}-\d{2}-\d{2}$/.test(puzzle ?? "")) {
+    if (/^v[12]-\d{4}-\d{2}-\d{2}$/.test(puzzle ?? "")) {
       const day = puzzle.slice(3);
       const timestamp = Date.parse(day);
       const epoch = Date.parse("2026-12-08");

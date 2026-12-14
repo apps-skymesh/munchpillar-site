@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Munchpillar Privacy Policy — Skymesh LLC</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #2b2114; background: #fffbf2; }
-    h1, h2 { color: #1b6f37; }
-    .card { background: #fff; border: 1px solid #eadcc0; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 14px rgba(80, 52, 18, 0.06); }
-    a { color: #1d6fd8; }
-    .meta { color: #6e5a3e; font-size: 0.92rem; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Munchpillar Privacy Policy · Skymesh LLC</title>
+  <meta name="description" content="How Munchpillar handles your data: no ads, no tracking, anonymous gameplay stats you can switch off.">
+  <meta name="apple-itunes-app" content="app-id=6844709021">
+  <meta name="theme-color" content="#0d2416">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
   <!-- Website visit counts (GA4 cookieless pings: analytics_storage denied, so no _ga cookies; no ad signals). -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FDH1ZYNTE"></script>
   <script>
@@ -22,11 +22,31 @@
   </script>
 </head>
 <body>
-  <div class="card">
-    <h1>Munchpillar Privacy Policy</h1>
-    <p class="meta">Effective Date: December 9, 2026 &middot; Skymesh LLC</p>
-
-    <p><strong>Munchpillar is ad-free and does not sell your data or track you across other apps and websites.</strong></p>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/v2/icon.webp" alt="" width="38" height="38">Munchpillar</a>
+      <nav aria-label="Main">
+        <a href="./#play">How it plays</a>
+        <a href="./#farms">Farms</a>
+        <a href="./#book">Butterfly Book</a>
+        <a href="support">Support</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=site_nav&amp;mt=8">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="doc-hero">
+      <div class="wrap">
+        <span class="kicker" style="color:var(--gold-2)">Privacy</span>
+        <h1>Privacy <em>Policy</em></h1>
+        <p>Munchpillar is ad-free, and your game stays yours.</p>
+      </div>
+      <img class="bf" src="assets/v2/bf-glasswing.webp" alt="">
+    </section>
+    <section class="doc">
+      <div class="wrap">
+        <p class="meta">Effective Date: December 9, 2026 &middot; Skymesh LLC</p>
+<p class="lead-note"><strong>Munchpillar is ad-free and does not sell your data or track you across other apps and websites.</strong></p>
 
     <h2>1. Information We Collect</h2>
     <p>Munchpillar stores your level progress, star ratings, coin balance, boosters, and audio preferences <strong>on your device</strong> in local app storage. If you are signed in to iCloud, a small copy of your progress (levels unlocked, star ratings, best win streak, coin and booster balances, and purchases such as the Starter Garden Pack) is also saved to <strong>your own iCloud account</strong> through Apple's iCloud key-value storage, so it can move with you to a new iPhone. That copy is stored and protected by Apple; Skymesh LLC cannot see it. You can turn it off for Munchpillar in the iPhone's <strong>Settings &rarr; [your name] &rarr; iCloud</strong>. Skymesh LLC does not operate user accounts and does not collect your name, email, contacts, location, or advertising identifier (IDFA).</p>
@@ -49,6 +69,27 @@
 
     <h2>6. Contact Us</h2>
     <p>If you have privacy questions, please contact Skymesh LLC at <a href="mailto:apps@skymesh.app">apps@skymesh.app</a> or visit our <a href="support">Support Page</a>.</p>
-  </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <a class="brand" href="./"><img src="assets/v2/icon.webp" alt="" width="38" height="38">Munchpillar</a>
+          <p class="tag">A cozy fruit puzzle about patience, colour and butterflies. Made by Skymesh.</p>
+        </div>
+        <div class="cols">
+          <div><h4>Game</h4><ul><li><a href="./#play">How it plays</a></li><li><a href="./#farms">Farms</a></li><li><a href="./#book">Butterfly Book</a></li><li><a href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=site_footer&amp;mt=8">App Store</a></li></ul></div>
+          <div><h4>Help</h4><ul><li><a href="support">Support</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li><li><a href="mailto:apps@skymesh.app">apps@skymesh.app</a></li></ul></div>
+          <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/munchpillar/">Instagram</a></li></ul></div>
+        </div>
+      </div>
+      <div class="legal"><span>&copy; 2026 Skymesh LLC. All rights reserved.</span><span>App Store is a service mark of Apple Inc.</span></div>
+    </div>
+  </footer>
+  <script>
+    (function () { var n = document.getElementById("nav"); var f = function () { n.classList.toggle("scrolled", scrollY > 40); }; addEventListener("scroll", f, { passive: true }); f(); })();
+  </script>
 </body>
 </html>
