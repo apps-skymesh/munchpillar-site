@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Munchpillar Privacy Policy · Skymesh LLC</title>
-  <meta name="description" content="How Munchpillar handles your data: no ads, no tracking, anonymous gameplay stats you can switch off.">
+  <meta name="description" content="How Munchpillar handles your data: optional game analytics, cloud saves and privacy choices.">
   <meta name="apple-itunes-app" content="app-id=6844709021">
   <meta name="theme-color" content="#0d2416">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -45,18 +45,27 @@
     </section>
     <section class="doc">
       <div class="wrap">
-        <p class="meta">Effective Date: December 9, 2026 &middot; Skymesh LLC</p>
+        <p class="meta">Effective Date: December 19, 2026 &middot; Skymesh LLC</p>
 <p class="lead-note"><strong>Munchpillar is ad-free and does not sell your data or track you across other apps and websites.</strong></p>
 
     <h2>1. Information We Collect</h2>
-    <p>Munchpillar stores your level progress, star ratings, coin balance, boosters, and audio preferences <strong>on your device</strong> in local app storage. If you are signed in to iCloud, a small copy of your progress (levels unlocked, star ratings, best win streak, coin and booster balances, and purchases such as the Starter Garden Pack) is also saved to <strong>your own iCloud account</strong> through Apple's iCloud key-value storage, so it can move with you to a new iPhone. That copy is stored and protected by Apple; Skymesh LLC cannot see it. You can turn it off for Munchpillar in the iPhone's <strong>Settings &rarr; [your name] &rarr; iCloud</strong>. Skymesh LLC does not operate user accounts and does not collect your name, email, contacts, location, or advertising identifier (IDFA).</p>
+    <p>Munchpillar stores your level progress, star ratings, coin balance, boosters, and audio preferences <strong>on your device</strong> in local app storage. If you are signed in to iCloud, a small copy of your progress (levels unlocked, star ratings, best win streak, coin and booster balances, and purchases such as the Starter Garden Pack) is also saved to <strong>your own iCloud account</strong> through Apple's iCloud key-value storage, so it can move with you to a new iPhone. That copy is stored and protected by Apple; Skymesh LLC cannot see it. You can turn it off for Munchpillar in the iPhone's <strong>Settings &rarr; [your name] &rarr; iCloud</strong>. Skymesh LLC does not operate user accounts and does not collect your name, email, contacts, precise location, or advertising identifier (IDFA).</p>
+    <p><strong>Apple Game Center.</strong> If you are signed in to Apple Game Center, Munchpillar reports your level completions, butterfly collection counts, and daily challenge streaks to Game Center for achievements and leaderboards using your Game Center player identifier under <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>. You can sign out of Game Center at any time in your device’s <strong>Settings &rarr; Game Center</strong>.</p>
 
-    <h2>2. Gameplay Analytics &amp; Crash Reports</h2>
-    <p>To balance levels and fix bugs, Munchpillar sends <strong>gameplay and purchase statistics</strong> such as level progress, completion time, booster use, coin rewards and in-app purchases, along with diagnostic information. Google Firebase receives analytics and crash and performance reports. GameAnalytics receives gameplay and purchase events and may receive app error reports. These services use identifiers for the device or app installation to associate events over time. GameAnalytics uses Apple's identifier for vendor (IDFV). These identifiers are used for analytics and app functionality, and are not used for advertising or cross-app tracking. You can turn off gameplay analytics and crash reporting in Munchpillar's <strong>Settings</strong>. See the privacy policies of <a href="https://firebase.google.com/support/privacy">Firebase</a> and <a href="https://gameanalytics.com/privacy/">GameAnalytics</a>.</p>
+    <h2>2. Game Analytics and Crash Reports</h2>
+    <p><strong>Starting in build 86, game analytics are optional and off by default.</strong> On the welcome screen, you can switch on Help improve Munchpillar before tapping Let’s Play! Leaving it off gives you the same game. Change your choice on this device in <strong>Settings → Help improve Munchpillar</strong>. An earlier opt-out is respected.</p>
+    <p><strong>Crash reports are always on from version 1.5.3.</strong> If the app crashes, Firebase Crashlytics receives a crash report (the crash location in our code, device model, system version, app version and an installation identifier, with no ad tracking) so we can fix it. Without your opt-in, these reports carry no gameplay events, purchase activity or other analytics.</p>
+    <p>Versions through build 85 use a different setting. They enable analytics by default. To turn them off, open Settings → Share anonymous gameplay stats. TelemetryDeck was added in build 85.</p>
+    <p>We use these services to balance levels, improve the tutorial, understand purchases and diagnose problems.</p>
+    <ul>
+      <li><a href="https://telemetrydeck.com/privacy/">TelemetryDeck</a> receives session and tutorial milestones, level starts, attempts, replays, wins, failures, time played, progress and reasons for leaving a level. We send no purchase details or crash reports to TelemetryDeck.</li>
+      <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a> and <a href="https://www.gameanalytics.com/trust/privacy-notice">GameAnalytics</a> receive gameplay events, including helper use, rewards and purchase activity, plus technical diagnostics. With your opt-in, Crashlytics reports also include recent game events and non-fatal errors. Firebase also supports game configuration and, if you separately allow notifications, push delivery using a device token.</li>
+    </ul>
+    <p>These services may process device or installation identifiers, app version, device and system information and approximate region. GameAnalytics uses Apple’s identifier for vendor (IDFV) to associate events over time. We may check with Apple whether an Apple Search Ads campaign led to the install. We do not use this information for targeted ads or cross-app tracking.</p>
+    <p><strong>Retention and deletion.</strong> Your choice is stored locally. Turning sharing off stops new gameplay events. Crash reports continue as described above. Previously sent reports follow each provider’s retention and deletion settings. To request access or deletion, email <a href="mailto:apps@skymesh.app">apps@skymesh.app</a>. We may be unable to identify a specific player in aggregated reports.</p>
 
-    <p><strong>Notifications.</strong> If you allow notifications, Munchpillar may remind you about your daily garden gift or new levels. Remote reminders are delivered through Apple Push Notification service and Firebase Cloud Messaging using a push token associated with your app installation so reminders reach the correct device. You can turn notifications off at any time in the iPhone's <strong>Settings &rarr; Notifications &rarr; Munchpillar</strong>.</p>
-
-    <p><strong>This website.</strong> munchpillar.skymesh.app counts page visits and which link brought a visitor here with Google Analytics, set up without cookies or local storage and with advertising features off. It does not identify you.</p>
+    <p><strong>Notifications.</strong> If you allow notifications, Munchpillar may remind you about gifts or levels. Apple Push Notification service and Firebase Cloud Messaging use an installation-specific push token for remote reminders. Turn off notifications in your device’s Settings → Notifications → Munchpillar.</p>
+    <p><strong>This website.</strong> munchpillar.skymesh.app measures page visits and referring links with Google Analytics, configured without cookies or local storage and with advertising features off. The game’s analytics setting applies to the app.</p>
 
     <h2>3. In-App Purchases</h2>
     <p>All optional in-app purchases (Starter Garden Pack, Piggy Bank, and Coin Bundles) are processed securely by Apple through StoreKit and the App Store. Skymesh LLC never receives or stores your payment card or Apple ID credentials.</p>
@@ -65,7 +74,7 @@
     <p>Munchpillar contains no third-party ad networks and performs no cross-app or cross-site tracking, so it never asks for App Tracking Transparency permission. If optional rewarded ads are introduced in a future update, this policy and Apple's App Privacy disclosures will be updated before release.</p>
 
     <h2>5. Children's Privacy</h2>
-    <p>Munchpillar does not knowingly collect personal information from children. Gameplay analytics can be switched off in Munchpillar’s Settings.</p>
+    <p>Munchpillar does not knowingly collect personal information from children. Parents can turn off analytics in Settings and contact us to request deletion.</p>
 
     <h2>6. Contact Us</h2>
     <p>If you have privacy questions, please contact Skymesh LLC at <a href="mailto:apps@skymesh.app">apps@skymesh.app</a> or visit our <a href="support">Support Page</a>.</p>
