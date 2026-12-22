@@ -5,7 +5,7 @@
   "interstitialStartLevel": 10,
   "onboardingFreeMaxLevel": 5,
   "piggyBankPerWin": 75,
-  "piggyBankSmashMinimum": 750,
+  "piggyBankSmashMinimum": 1200,
   "guideAfterJams": 2,
   "stuckHelpAfterJams": 5
 }
