@@ -39,7 +39,7 @@
   </main>
   <script>
     const puzzle = new URLSearchParams(location.search).get("puzzle");
-    if (/^v[12]-\d{4}-\d{2}-\d{2}$/.test(puzzle ?? "")) {
+    if (/^v[1-4]-\d{4}-\d{2}-\d{2}$/.test(puzzle ?? "")) {
       const day = puzzle.slice(3);
       const timestamp = Date.parse(day);
       const epoch = Date.parse("2026-12-08");
