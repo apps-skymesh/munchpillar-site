@@ -1,10 +1,6 @@
 <!DOCTYPE html>
-<!--
-  RELEASE SWITCH: data-release="1.3" shows the pre-update page ("Coming in 1.4" tags, 30 levels).
-  Any other value (now "1.5", live since Dec 14 2026) hides those tags and shows the
-  100 levels / 10 farms / Butterfly Book wording (.if-14 blocks).
--->
-<html lang="en" data-release="1.5">
+<!-- This page describes version 1.7.4: 200 levels, 20 farms, upright iPad. -->
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <!-- Website visit counts (GA4 cookieless pings: analytics_storage denied, so no _ga cookies; no ad signals). -->
@@ -18,7 +14,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Munchpillar: Fruit Puzzle · Peel the fruit, hatch a butterfly</title>
-  <meta name="description" content="A cozy tap-away fruit puzzle for iPhone and iPad. Free the tangled caterpillars, peel juicy fruit layer by layer, and hatch real butterflies. 100 handcrafted levels across 10 painted farms. No ads, plays offline.">
+  <meta name="description" content="A cozy tap-away fruit puzzle for iPhone and iPad. Free the tangled caterpillars, peel juicy fruit layer by layer, and hatch real butterflies. 200 handcrafted levels across 20 painted farms. No ads, plays offline.">
   <meta name="apple-itunes-app" content="app-id=6844709021">
   <meta name="theme-color" content="#0d2416">
   <link rel="canonical" href="https://munchpillar.skymesh.app/">
@@ -31,15 +27,14 @@
   <meta property="og:description" content="Free the caterpillars, peel juicy fruit layer by layer, and hatch real butterflies. A cozy puzzle for iPhone and iPad. No ads, plays offline.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://munchpillar.skymesh.app/">
-  <meta property="og:image" content="https://munchpillar.skymesh.app/media/og_v2.jpg">
+  <meta property="og:image" content="https://munchpillar.skymesh.app/media/og_v3.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://munchpillar.skymesh.app/media/og_v2.jpg">
+  <meta name="twitter:image" content="https://munchpillar.skymesh.app/media/og_v3.jpg">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"Munchpillar: Fruit Puzzle","operatingSystem":"iOS","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Skymesh LLC"},"downloadUrl":"https://apps.apple.com/app/id6844709021","image":"https://munchpillar.skymesh.app/icon.png"}
   </script>
   <style>
-    /* ---------- release switch ---------- */
-    [data-release="1.3"] .if-14, html:not([data-release="1.3"]) .if-13, html:not([data-release="1.3"]) .soon:not(.pill-new) { display: none !important; }
+    /* ---------- "New" tag ---------- */
     .soon { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--forest-900); background: var(--gold-2); white-space: nowrap; vertical-align: middle; }
     .soon::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--berry); box-shadow: 0 0 0 3px rgba(200, 54, 63, .2); }
 
@@ -112,8 +107,6 @@
     .step { position: relative; }
     .step figure { margin: 0; position: relative; aspect-ratio: 4 / 4.4; border-radius: 28px; overflow: hidden; background: var(--forest-800); box-shadow: 0 40px 60px -40px rgba(40, 30, 10, .55); }
     .step figure img, .step figure video { width: 100%; height: 100%; object-fit: cover; }
-    .step figure video { object-position: 50% 10%; }
-    .step:nth-child(3) figure video { object-position: 50% 28%; }
     .step .n { counter-increment: step; display: block; margin: 28px 0 10px; font: italic 300 1rem/1 var(--serif); color: var(--gold); letter-spacing: .04em; }
     .step .n::before { content: "No. " counter(step, decimal-leading-zero); }
     .step h3 { font-size: 1.85rem; color: var(--forest-800); margin-bottom: 10px; }
@@ -145,8 +138,6 @@
     .farm .no { font: italic 400 .9rem/1 var(--serif); color: var(--gold-2); }
     .farm h3 { font-size: 1.55rem; margin: 8px 0 6px; font-weight: 500; }
     .farm .lv { font: 500 .8rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
-    .farm .soon { position: absolute; top: 16px; left: 16px; }
-    .farm .live { position: absolute; top: 16px; left: 16px; padding: 6px 11px; border-radius: 999px; background: rgba(8, 20, 12, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 
     /* ---------- butterfly book ---------- */
     .book { position: relative; color: var(--paper); overflow: hidden; isolation: isolate; background: radial-gradient(800px 600px at 20% 30%, rgba(233, 207, 142, .14), transparent 60%), linear-gradient(180deg, var(--forest-950), var(--forest-900)); }
@@ -176,9 +167,10 @@
     .tile h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: var(--forest-800); margin: 16px 0 12px; }
     .tile p { margin: 0; color: var(--ink-soft); }
     .tile .kicker { font-size: .68rem; }
-    .t-ipad { grid-column: span 4; padding-bottom: 0; background: linear-gradient(160deg, #fffaf0, var(--paper-2)); }
-    .t-ipad .ipad { margin: 34px -38px 0 0; align-self: flex-end; width: calc(100% + 38px) !important; max-width: none; border-radius: 26px 0 0 0; padding: 12px 0 0 12px; background: #161615; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
-    .t-ipad .ipad img { border-radius: 16px 0 0 0; }
+    .t-ipad { grid-column: span 4; padding-bottom: 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; background: linear-gradient(160deg, #fffaf0, var(--paper-2)); }
+    .t-ipad > div:first-child { align-self: center; padding-bottom: 38px; }
+    .t-ipad .ipad { align-self: end; border-radius: 30px 30px 0 0; padding: 14px 14px 0; background: #161615; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+    .t-ipad .ipad video { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px 16px 0 0; }
     .t-daily { grid-column: span 2; background: linear-gradient(180deg, var(--forest-800), var(--forest-950)); color: var(--paper); border-color: transparent; padding-bottom: 0; }
     .t-daily h3 { color: var(--paper); } .t-daily p { color: rgba(248,242,228,.72); } .t-daily .kicker { color: var(--gold-2); }
     .t-daily .phone { width: 72%; margin: 34px auto -34%; }
@@ -193,7 +185,7 @@
     .t-calm li b { display: block; font: 500 1.15rem/1.3 var(--serif); color: var(--gold-3); margin-bottom: 4px; }
     .t-calm li span { color: rgba(248,242,228,.68); font-size: .95rem; }
     @media (max-width: 980px) { .bento { grid-template-columns: 1fr 1fr; } .t-ipad, .t-calm { grid-column: span 2; } .t-daily, .t-small { grid-column: span 1; } .t-calm { grid-template-columns: 1fr; gap: 30px; } }
-    @media (max-width: 640px) { .bento { grid-template-columns: 1fr; } .t-ipad, .t-daily, .t-small, .t-calm { grid-column: span 1; } .tile { padding: 30px 26px; } .t-ipad, .t-daily { padding-bottom: 0; } .t-calm ul { grid-template-columns: 1fr; } .t-daily .phone { width: 64%; margin-bottom: -30%; } }
+    @media (max-width: 640px) { .bento { grid-template-columns: 1fr; } .t-ipad, .t-daily, .t-small, .t-calm { grid-column: span 1; } .tile { padding: 30px 26px; } .t-ipad, .t-daily { padding-bottom: 0; } .t-calm ul { grid-template-columns: 1fr; } .t-ipad { grid-template-columns: 1fr; gap: 0; } .t-ipad .ipad { width: 88%; justify-self: center; } .t-daily .phone { width: 64%; margin-bottom: -30%; } }
 
     /* ---------- gallery ---------- */
     .gallery-sec { padding-bottom: 90px; overflow: hidden; }
@@ -232,10 +224,9 @@
     <section class="hero on-dark">
       <div class="wrap">
         <div>
-          <a class="announce rv if-13" href="#farms"><span class="soon">Coming soon</span><span><b>Version 1.4:</b> 100 levels and a Butterfly Book &rarr;</span></a>
-          <a class="announce rv if-14" href="#book"><span class="soon pill-new">New</span><span><b>Version 1.5:</b> 10 farms, 100 real butterflies &rarr;</span></a>
+          <a class="announce rv" href="#farms"><span class="soon">New</span><span><b>Version 1.7:</b> 200 levels, 20 farms, six languages &rarr;</span></a>
           <h1 class="rv d1">Peel the fruit.<br><em>Hatch a butterfly.</em></h1>
-          <p class="lead rv d2">A cozy tap-away puzzle. Free the tangled caterpillars in just the right order, watch them munch juicy fruit one colour and one layer at a time, and turn every cleared dish into a butterfly.</p>
+          <p class="lead rv d2">A cozy tap-away puzzle. Free the tangled caterpillars in just the right order, watch them munch juicy fruit one colour and one layer at a time, and turn every cleared fruit into a butterfly.</p>
           <div class="hero-ctas rv d3">
             <a class="btn-store" href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=site_hero&amp;mt=8">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.33-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.56 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.97-.5 2.58-1.23z"/></svg>
@@ -251,8 +242,8 @@
           </div>
         </div>
         <div class="stage rv d2">
-          <div class="painting"><img src="assets/v2/hero-painting.webp" srcset="assets/v2/hero-painting-sm.webp 640w, assets/v2/hero-painting.webp 1100w" sizes="(max-width: 980px) 78vw, 460px" alt="A painted jelly strawberry in a sunny meadow, with a little green caterpillar munching its way out" width="1100" height="1467" fetchpriority="high"></div>
-          <div class="phone"><video src="assets/v2/clip-hero.mp4" poster="assets/v2/clip-hero-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Gameplay: a strawberry turns into a jelly board and caterpillars munch it layer by layer" width="540" height="1174"></video></div>
+          <div class="painting"><img src="assets/v2/hero-painting.webp" srcset="assets/v2/hero-painting-sm.webp 640w, assets/v2/hero-painting.webp 1100w" sizes="(max-width: 980px) 78vw, 460px" alt="A cheering knitted green caterpillar with a strawberry and a kiwi slice on the path through Sunny Berry Farm" width="1086" height="1448" fetchpriority="high"></div>
+          <div class="phone"><img src="assets/v2/scr-level.webp" alt="Level 14: a cherry pair made of coloured bites above a wooden Nest of caterpillars" width="700" height="1522"></div>
           <span class="flutter a" aria-hidden="true"><img src="assets/v2/bf-blue-morpho.webp" alt=""></span>
           <span class="flutter b" aria-hidden="true"><img src="assets/v2/bf-monarch.webp" alt=""></span>
           <span class="flutter c" aria-hidden="true"><img src="assets/v2/bf-brimstone.webp" alt=""></span>
@@ -263,7 +254,7 @@
 
     <!-- FRUIT RIBBON -->
     <div class="ribbon" aria-hidden="true">
-      <p>Strawberries, clementines, matcha rolls and pumpkin pies, every level is a dish to peel.</p>
+      <p>Strawberries, starfruit, artichokes and pumpkins: every level is a fruit or vegetable to peel.</p>
       <div class="marquee" id="marquee"></div>
     </div>
 
@@ -277,29 +268,29 @@
         </div>
         <div class="steps">
           <article class="step rv">
-            <figure><img src="assets/v2/step-nest.webp" alt="The Nest: colourful caterpillars tangled together on a linen board" width="760" height="733" loading="lazy"></figure>
+            <figure><img src="assets/v2/step-nest.webp" alt="The Nest: colourful caterpillars tangled together on a wooden board" width="700" height="770" loading="lazy"></figure>
             <span class="n"></span>
             <h3>Tap a caterpillar free</h3>
             <p>Pick one whose path out of the Nest is clear. It wriggles onto the Munch Ring that circles the fruit.</p>
           </article>
           <article class="step rv d1">
-            <figure><video data-src="assets/v2/clip-peel.mp4" poster="assets/v2/clip-peel-poster.webp" muted loop playsinline preload="none" aria-label="Caterpillars ride the ring and peel a clementine layer by layer" width="480" height="1044"></video></figure>
+            <figure><video data-src="assets/v2/clip-peel.mp4" poster="assets/v2/clip-peel-poster.webp" muted loop playsinline preload="none" aria-label="Caterpillars ride the ring and peel a strawberry layer by layer" width="600" height="660"></video></figure>
             <span class="n"></span>
             <h3>Peel layer by layer</h3>
             <p>It munches matching bites from the fruit's outer edge. Peel the skin to reveal new colours underneath, and plan a move or two ahead.</p>
           </article>
           <article class="step rv d2">
-            <figure><video data-src="assets/v2/clip-win.mp4" poster="assets/v2/clip-win-poster.webp" muted loop playsinline preload="none" aria-label="A level-complete card: Magnificent, something is hatching" width="480" height="1044"></video></figure>
+            <figure><img src="assets/v2/step-win.webp" alt="The win screen: Perfect, three stars, a cheering caterpillar and a golden butterfly" width="700" height="770" loading="lazy"></figure>
             <span class="n"></span>
             <h3>Hatch a butterfly</h3>
-            <p>Clear the whole dish and something hatches. Earn stars, coins and streak bonuses, then on to the next fruit.</p>
+            <p>Clear the whole fruit and something hatches. Earn stars, coins and streak bonuses, then on to the next fruit.</p>
           </article>
         </div>
         <div class="principles rv">
           <div><b>Always solvable</b><span>Every level can be cleared. It's a puzzle, never a coin flip.</span></div>
           <div><b>Free retries</b><span>Losing never locks you out. Try again right away.</span></div>
-          <div><b>Help when stuck</b><span>Undo, Extra Spot, Fly Out, Shuffle and a two-move Hint.</span></div>
-          <div><b>Fast Play</b><span>Know your plan? Speed the ring up and enjoy the feast.</span></div>
+          <div><b>Help when stuck</b><span>Undo, Extra Slot, Fly Out, Shuffle and a two-move Hint.</span></div>
+          <div><b>Double speed</b><span>Know your plan? Speed the ring up and enjoy the feast.</span></div>
         </div>
       </div>
     </section>
@@ -309,9 +300,8 @@
       <div class="wrap head-row">
         <div class="head rv">
           <span class="kicker">The journey</span>
-          <h2>Ten painted farms,<br><em>a hundred dishes.</em></h2>
-          <p class="if-13">Today, 30 handcrafted levels across three farms. Version 1.4 opens seven more, from the Pumpkin Harvest to the Cloud Forest Summit, and every level opens on its own hand-painted poster.</p>
-          <p class="if-14">100 handcrafted levels across ten farms, from Sunny Berry Farm to the Cloud Forest Summit. Every level opens on its own hand-painted poster.</p>
+          <h2>Twenty painted farms,<br><em>two hundred levels.</em></h2>
+          <p>Follow the path from Sunny Berry Farm to the northern lights of Aurora Garden. Every level is its own painted fruit or vegetable, and new twists join along the way: Two Plates, Mystery, Rainbow and Snack Skewer.</p>
         </div>
         <div class="arrows rv"><button type="button" data-dir="-1" aria-label="Previous farms">&larr;</button><button type="button" data-dir="1" aria-label="Next farms">&rarr;</button></div>
       </div>
@@ -324,16 +314,16 @@
         <div class="grid">
           <div class="book-art rv">
             <img class="cover" src="assets/v2/book-cover-complete.webp" alt="The Butterfly Book: a green clothbound journal with a gold butterfly on the cover" width="520" height="693" loading="lazy">
-            <div class="phone"><img src="assets/v2/scr-hatch.webp" alt="A Butterfly Book page: the Large Blue, a Golden Legendary, with a note from Dot the ladybird" width="600" height="1305" loading="lazy"></div>
+            <div class="phone"><img src="assets/v2/scr-hatch.webp" alt="A new butterfly for the Book: the Diana Fritillary, a Golden Legendary, with a note from Dot the ladybird" width="600" height="1305" loading="lazy"></div>
             <img class="seal" src="assets/v2/wax-seal.webp" alt="" loading="lazy">
             <span class="flutter a" aria-hidden="true"><img src="assets/v2/bf-queen-alexandras-birdwing.webp" alt="" loading="lazy"></span>
             <span class="flutter b" aria-hidden="true"><img src="assets/v2/bf-glasswing.webp" alt="" loading="lazy"></span>
           </div>
           <div class="rv d1">
             <div class="head" style="margin-bottom:0">
-              <span class="kicker">The Butterfly Book</span> <span class="soon">Coming in 1.4</span>
-              <h2>A hundred real butterflies, <em>one for every win.</em></h2>
-              <p>Every level you clear hatches a real species into a hand-painted botanical journal, with fun facts, range maps and its true conservation status. Hard levels hatch the rare ones, and each of the later farms ends with a Legendary.</p>
+              <span class="kicker">The Butterfly Book</span>
+              <h2>About 200 real butterflies, <em>waiting to hatch.</em></h2>
+              <p>Every level you clear hatches a real species into a hand-painted botanical journal, with fun facts, range maps and its true conservation status. Hard levels hatch the rare ones, and many farms end with a Legendary.</p>
             </div>
             <div class="rarity">
               <div><img src="assets/v2/gem-common.webp" alt="" loading="lazy"><b>Common</b><span>Meadow friends</span></div>
@@ -364,16 +354,18 @@
         </div>
         <div class="bento">
           <div class="tile t-ipad rv">
-            <span class="kicker">iPhone &amp; iPad</span>
-            <h3>Made for the big screen, too</h3>
-            <p>On iPad the fruit and the Nest sit side by side in landscape, so every bite has room to shine.</p>
-            <div class="ipad"><img src="assets/v2/ipad-ring.webp" alt="Munchpillar on iPad in landscape: a doughnut-shaped fruit board beside a busy caterpillar nest" width="1500" height="1079" loading="lazy"></div>
+            <div>
+              <span class="kicker">iPhone &amp; iPad</span>
+              <h3>Made for the big screen, too</h3>
+              <p>Hold your iPad upright: the fruit sits on top with the whole Nest below, so every bite has room to shine.</p>
+            </div>
+            <div class="ipad"><video data-src="assets/v2/clip-ipad.mp4" poster="assets/v2/clip-ipad-poster.webp" muted loop playsinline preload="none" aria-label="Munchpillar on an upright iPad: caterpillars leave the Nest and munch a strawberry" width="720" height="960"></video></div>
           </div>
           <div class="tile t-daily rv d1">
             <span class="kicker">Daily Harvest</span>
             <h3>A fresh puzzle every day</h3>
             <p>The same puzzle for everyone. Solve it, then share the link and see if your friends can too.</p>
-            <div class="phone"><img src="assets/v2/scr-daily.webp" alt="Daily Harvest screen: a painted bunch of red berries and a Harvest number" width="600" height="1305" loading="lazy"></div>
+            <div class="phone"><img src="assets/v2/scr-daily.webp" alt="A Daily Harvest puzzle at lantern night, with its own Nest of caterpillars" width="600" height="1305" loading="lazy"></div>
           </div>
           <div class="tile t-small rv">
             <div class="ico"><img src="assets/v2/dot-cheer.webp" alt="" loading="lazy"></div>
@@ -387,7 +379,7 @@
           </div>
           <div class="tile t-small rv d2">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></div>
-            <h3>Game Center <span class="soon">1.4</span></h3>
+            <h3>Game Center</h3>
             <p>Achievements for every farm, butterfly milestones and Daily Harvest streaks.</p>
           </div>
           <div class="tile t-calm rv">
@@ -413,16 +405,14 @@
           <span class="kicker">Take a peek</span>
           <h2 id="gallery-title">Inside <em>the orchard.</em></h2>
         </div>
-        <span class="soon rv">Shows 1.4 screens</span>
       </div>
       <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways">
-        <img src="assets/v2/poster-01.webp" alt="Peel fruits layer by layer" width="560" height="1217" loading="lazy">
-        <img src="assets/v2/poster-02.webp" alt="Tap to free the fruit ring" width="560" height="1217" loading="lazy">
-        <img src="assets/v2/poster-03.webp" alt="Hatch rare butterflies" width="560" height="1217" loading="lazy">
-        <img src="assets/v2/poster-04.webp" alt="100 handcrafted fruit and treats across 10 farms" width="560" height="1217" loading="lazy">
-        <img src="assets/v2/poster-05.webp" alt="Fill your Butterfly Book" width="560" height="1217" loading="lazy">
-        <img src="assets/v2/poster-06.webp" alt="A fresh puzzle every day" width="560" height="1217" loading="lazy">
-        <img src="assets/v2/poster-07.webp" alt="100% ad-free, pure puzzle joy" width="560" height="1217" loading="lazy">
+        <img src="assets/v2/poster-01.webp" alt="Munchpillar: 200 juicy fruit puzzles" width="560" height="1217" loading="lazy">
+        <img src="assets/v2/poster-02.webp" alt="Munch the fruit" width="560" height="1217" loading="lazy">
+        <img src="assets/v2/poster-03.webp" alt="Every fruit is a puzzle" width="560" height="1217" loading="lazy">
+        <img src="assets/v2/poster-05.webp" alt="Plan every bite" width="560" height="1217" loading="lazy">
+        <img src="assets/v2/poster-06.webp" alt="200 fresh levels" width="560" height="1217" loading="lazy">
+        <img src="assets/v2/poster-08.webp" alt="Find golden rarities" width="560" height="1217" loading="lazy">
       </div>
     </section>
 
@@ -437,7 +427,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.33-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.56 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.97-.5 2.58-1.23z"/></svg>
           <span><small>Download on the</small>App Store</span>
         </a>
-        <small>Free with optional in-app purchases. Requires iOS 17 or later.</small>
+        <small>Free with optional in-app purchases. In English, Spanish, Portuguese, German, French and Japanese. Requires iOS 17 or later.</small>
       </div>
     </section>
   </main>
@@ -464,7 +454,6 @@
     var d = document, root = d.documentElement;
     root.classList.add("js");
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var release = root.getAttribute("data-release");
 
     // Nav state
     var nav = d.getElementById("nav");
@@ -472,7 +461,7 @@
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
     // Fruit marquee (doubled for a seamless loop)
-    var fruits = [1,4,7,10,13,16,19,22,25,28,31,34,37,40,43,46,49,52,55,58,61,64,67,70,73,76,79,82,85,88,91,94,97,100];
+    var fruits = [1,5,10,14,16,18,19,22,25,28,29,31,33,41,45,52,57,65,70,84,92,96,98,110,114,120,126,133,140,142,149,160,165,171,180,181,184,194,200];
     var m = d.getElementById("marquee"), html = "";
     for (var k = 0; k < 2; k++) fruits.forEach(function (n) { html += '<img src="assets/v2/fruit-' + n + '.webp" alt="" loading="lazy" width="96" height="96">'; });
     m.innerHTML = html;
@@ -480,7 +469,7 @@
     // Farms
     var farms = [
       ["Sunny Berry Farm", "Strawberry fields and a red barn"],
-      ["Blossom Orchard Bakery", "Cherry blossom and warm pastries"],
+      ["Blossom Orchard", "Cherry blossom over a stone path"],
       ["Tropical Orchard", "Palms, papayas and a lagoon"],
       ["Pumpkin Harvest Farm", "Autumn leaves and hay bales"],
       ["Frosty Greenhouse", "Snow outside, summer within"],
@@ -488,15 +477,22 @@
       ["Golden Oasis Gardens", "Dates, figs and desert blooms"],
       ["Misty Tea Terraces", "Green tea steps in the clouds"],
       ["Windy Berry Moors", "Heather, sheep and a lighthouse"],
-      ["Cloud Forest Summit", "Waterfalls high above the trees"]
+      ["Cloud Forest Summit", "Waterfalls high above the trees"],
+      ["Twilight Patio", "Lanterns, figs and an evening bay"],
+      ["Starfruit Glade", "Golden starfruit by the water"],
+      ["Berry Summit", "A mountain chalet and red berries"],
+      ["Royal Conservatory", "Glass domes and fountains"],
+      ["Butterfly Crown", "Lavender below a castle"],
+      ["Crumble Quarry", "A water wheel among autumn trees"],
+      ["Stonefruit Vale", "Peaches and plums at sunset"],
+      ["Lagoon Orchard", "Dragonfruit beside a blue lagoon"],
+      ["Lantern Grove", "Kumquats under glowing lanterns"],
+      ["Aurora Garden", "Night flowers and northern lights"]
     ];
     var track = d.getElementById("farmTrack"), out = "";
     farms.forEach(function (f, i) {
-      var live = i < 3;
-      var tag = live ? '<span class="live">Playable now</span>' : '<span class="soon">Coming in 1.4</span>';
-      if (release !== "1.3") tag = "";
-      out += '<article class="farm"><img src="assets/v2/farm-' + (i + 1) + '.webp" alt="' + f[0] + ': ' + f[1] + '" loading="lazy" width="640" height="853">' + tag +
-        '<div class="cap"><span class="no">Farm ' + ["I","II","III","IV","V","VI","VII","VIII","IX","X"][i] + '</span><h3>' + f[0] + '</h3><span class="lv">Levels ' + (i * 10 + 1) + '&ndash;' + (i * 10 + 10) + '</span></div></article>';
+      out += '<article class="farm"><img src="assets/v2/farm-' + (i + 1) + '.webp" alt="' + f[0] + ': ' + f[1] + '" loading="lazy" width="640" height="853">' +
+        '<div class="cap"><span class="no">Farm ' + (i + 1) + '</span><h3>' + f[0] + '</h3><span class="lv">Levels ' + (i * 10 + 1) + '&ndash;' + (i * 10 + 10) + '</span></div></article>';
     });
     track.innerHTML = out;
     d.querySelectorAll(".arrows button").forEach(function (b) {
