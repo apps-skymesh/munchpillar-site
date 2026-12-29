@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["F36G3M2Y7Y.com.skymesh.munchpillar"],
+        "components": [{ "/": "/invite*", "comment": "Friend invites open the game" }]
+      }
+    ]
+  }
+}
