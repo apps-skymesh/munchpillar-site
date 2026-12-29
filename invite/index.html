@@ -28,11 +28,9 @@
     .gifts b { display: block; font-size: 1.2rem; color: var(--gold-2); }
     .gifts span { font-size: .92rem; }
     .step { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 17px; margin-top: 12px; border-radius: 999px; font: 600 1.08rem/1.2 var(--sans); color: var(--paper); text-decoration: none; border: 1px solid rgba(248, 242, 228, .3); background: none; }
-    .step i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal; font-size: .95rem; border: 1.5px solid currentColor; }
     .step.on { color: var(--forest-900); background: var(--gold-2); border-color: transparent; }
     .step:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
     .help { margin: 18px 0 0; font-size: .92rem; opacity: .85; }
-    .code { font-weight: 700; letter-spacing: .08em; user-select: all; -webkit-user-select: all; }
   </style>
   <!-- Website visit counts (GA4 cookieless pings). The code after ?c= is left out. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FDH1ZYNTE"></script>
@@ -47,6 +45,19 @@
     // Before the page is drawn: Safari's own banner opens the game with the invite when it is installed.
     const raw = (new URLSearchParams(location.search).get("c") ?? "").toUpperCase().replace(/[-\s]/g, "");
     const code = /^[2-9A-HJKMNP-TV-Z]{8}$/.test(raw) ? raw : null;
+    // One tap on a card goes straight to the App Store. Coming back here shows the Join button.
+    const shop = "https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&ct=invite&mt=8";
+    const store = "munchpillar.invite." + code;
+    const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    let wentToStore = false;
+    try { wentToStore = sessionStorage.getItem(store) === "1"; } catch {}
+    if (code && isApple && !wentToStore && document.visibilityState === "visible") {
+      try {
+        sessionStorage.setItem(store, "1");
+        wentToStore = true;
+        location.href = shop;
+      } catch {} // Without storage it would send the player away every time, so the page's buttons do the work.
+    }
     if (code) document.querySelector('meta[name="apple-itunes-app"]').content = "app-id=6844709021, app-argument=munchpillar://invite?c=" + code;
   </script>
 </head>
@@ -58,18 +69,17 @@
       <li><b>Level 5</b><span>1 Extra Slot</span></li>
       <li><b>Level 10</b><span>300 coins</span></li>
     </ul>
-    <a class="step on" id="get" href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=invite&amp;mt=8"><i>1</i><span id="getText">Get the game</span></a>
-    <a class="step" id="join"><i>2</i><span id="joinText">Join your friend</span></a>
-    <p class="help" id="help">Come back here after installing and tap Join.</p>
-    <p class="help" id="codeLine">Your invite: <span class="code" id="code"></span></p>
+    <a class="step on" id="get" href="https://apps.apple.com/app/apple-store/id6844709021?pt=129123922&amp;ct=invite&amp;mt=8"><span id="getText">Get the game</span></a>
+    <a class="step" id="join"><span id="joinText">Join your friend</span></a>
+    <p class="help" id="help">Got the game? Tap Join, or tap your friend’s card again.</p>
   </main>
   <script>
     const words = {
-      es: ["¡Un amigo quiere jugar contigo!", "Nivel", "1 Espacio extra", "300 monedas", "Descarga el juego", "Únete a tu amigo", "Después de instalarlo, vuelve aquí y toca Unirte.", "Tu invitación:"],
-      pt: ["Um amigo quer jogar com você!", "Nível", "1 Espaço extra", "300 moedas", "Baixe o jogo", "Entre com seu amigo", "Depois de instalar, volte aqui e toque em Entrar.", "Seu convite:"],
-      de: ["Lust auf eine Runde mit Freunden?", "Level", "1 Extra-Platz", "300 Münzen", "Spiel laden", "Mitmachen", "Komm nach dem Installieren zurück und tippe auf Mitmachen.", "Deine Einladung:"],
-      fr: ["Un ami veut jouer avec toi !", "Niveau", "1 Place en plus", "300 pièces", "Télécharger le jeu", "Rejoindre ton ami", "Après l’installation, reviens ici et touche Rejoindre.", "Ton invitation :"],
-      ja: ["友だちからの招待です！", "レベル", "追加マス1個", "コイン300", "ゲームを入手", "参加する", "インストールしたら、ここに戻って「参加する」をタップ。", "招待コード："]
+      es: ["¡Un amigo quiere jugar contigo!", "Nivel", "1 Espacio extra", "300 monedas", "Descarga el juego", "Únete a tu amigo", "¿Ya tienes el juego? Toca Únete, o toca otra vez la tarjeta de tu amigo."],
+      pt: ["Um amigo quer jogar com você!", "Nível", "1 Espaço extra", "300 moedas", "Baixe o jogo", "Entre com seu amigo", "Já tem o jogo? Toque em Entre, ou toque de novo no cartão do seu amigo."],
+      de: ["Lust auf eine Runde mit Freunden?", "Level", "1 Extra-Platz", "300 Münzen", "Spiel laden", "Mitmachen", "Spiel geladen? Tippe auf Mitmachen oder nochmal auf die Karte."],
+      fr: ["Un ami veut jouer avec toi !", "Niveau", "1 Place en plus", "300 pièces", "Télécharger le jeu", "Rejoindre ton ami", "Jeu installé ? Touche Rejoindre, ou touche encore la carte de ton ami."],
+      ja: ["友だちからの招待です！", "レベル", "追加マス1個", "コイン300", "ゲームを入手", "参加する", "インストールしたら「参加する」か、友だちのカードをもう一度タップ。"]
     }[navigator.language.slice(0, 2)];
     const $ = id => document.getElementById(id);
     if (words) {
@@ -80,14 +90,11 @@
       $("getText").textContent = words[4];
       $("joinText").textContent = words[5];
       $("help").textContent = words[6];
-      $("codeLine").firstChild.textContent = words[7] + " ";
     }
     if (code) {
-      $("code").textContent = code.slice(0, 4) + "-" + code.slice(4);
       $("join").href = "munchpillar://invite?c=" + code;
       const next = () => { $("get").classList.remove("on"); $("join").classList.add("on"); };
-      const store = "munchpillar.invite." + code;
-      try { if (sessionStorage.getItem(store)) next(); } catch {}
+      if (wentToStore) next();
       $("get").addEventListener("click", () => {
         // The game's Paste button can use this if the player opens the game first. Nothing is read, only written.
         navigator.clipboard?.writeText("https://munchpillar.skymesh.app/invite/?c=" + code).catch(() => {});
@@ -95,8 +102,7 @@
         setTimeout(next, 600);
       });
     } else {
-      for (const id of ["join", "help", "codeLine", "gifts"]) $(id).hidden = true;
-      $("get").querySelector("i").hidden = true;
+      for (const id of ["join", "help", "gifts"]) $(id).hidden = true;
     }
   </script>
 </body>
