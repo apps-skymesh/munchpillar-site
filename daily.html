@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0d2416">
   <meta name="apple-itunes-app" content="app-id=6844709021">
   <meta property="og:title" content="Munchpillar Daily Harvest">
-  <meta property="og:image" content="https://munchpillar.skymesh.app/media/og_v2.jpg">
+  <meta property="og:image" content="https://munchpillar.pommigos.com/media/og_v2.jpg">
   <title>Munchpillar Daily Harvest</title>
   <link rel="stylesheet" href="assets/site.css">
   <style>
@@ -39,7 +39,7 @@
   </main>
   <script>
     const puzzle = new URLSearchParams(location.search).get("puzzle");
-    if (/^v[1-6]-\d{4}-\d{2}-\d{2}$/.test(puzzle ?? "")) {
+    if (/^v[1-7]-\d{4}-\d{2}-\d{2}$/.test(puzzle ?? "")) {
       const day = puzzle.slice(3);
       const timestamp = Date.parse(day);
       const epoch = Date.parse("2026-12-08");
